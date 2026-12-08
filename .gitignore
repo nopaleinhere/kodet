@@ -21,3 +21,8 @@ node_modules/
 /androidApp/release/**
 qrku-release
 qrku-release.*
+kodet-release
+kodet-release.*
+*.keystore
+*.jks
+keystore.properties

@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		0FC6784FC94365DFB36AD99F /* QRKU.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QRKU.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0FC6784FC94365DFB36AD99F /* Kodet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kodet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -59,7 +59,7 @@
 		A028EA7F6EDC1A8FF0C9BB25 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				0FC6784FC94365DFB36AD99F /* QRKU.app */,
+				0FC6784FC94365DFB36AD99F /* Kodet.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -87,7 +87,7 @@
 			packageProductDependencies = (
 			);
 			productName = iosApp;
-			productReference = 0FC6784FC94365DFB36AD99F /* QRKU.app */;
+			productReference = 0FC6784FC94365DFB36AD99F /* Kodet.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

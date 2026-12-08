@@ -7,8 +7,8 @@ jetbrainsKotlinJvm = "2.3.10"
 android-compileSdk = "36"
 android-minSdk = "24"
 android-targetSdk = "36"
-android-appVersion = "0.0.1"
-android-buildVersion = "1"
+android-appVersion = "1.0.0"
+android-buildVersion = "100"
 
 # ===== Gradle Helper =====
 buildkonfig = "0.18.0"

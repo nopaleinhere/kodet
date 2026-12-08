@@ -14,6 +14,8 @@ fun SeTheme(
 		LightColorScheme
 	}
 
+	ApplySystemBarStyle(darkTheme = darkTheme)
+
 	MaterialTheme(
 		typography = SeTypography,
 		colorScheme = colorScheme,

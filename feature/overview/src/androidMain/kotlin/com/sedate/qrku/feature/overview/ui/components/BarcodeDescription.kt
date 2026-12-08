@@ -3,9 +3,11 @@ package com.sedate.qrku.feature.overview.ui.components
 import android.graphics.Bitmap
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -75,8 +77,10 @@ import com.sedate.qrku.core.ui.theme.electricPurple
 import com.sedate.qrku.core.ui.theme.lightGreen
 import com.sedate.qrku.core.ui.theme.midnightIndigo
 import com.sedate.qrku.core.ui.theme.peach
+import com.sedate.qrku.core.common.constants.BarcodeType
 import com.sedate.qrku.core.ui.utils.QrGenerator
 import com.sedate.qrku.core.ui.utils.SeDimen
+import com.sedate.qrku.core.ui.utils.buildKodetFileName
 import com.sedate.qrku.core.ui.utils.saveBitmapToGallery
 import com.sedate.qrku.core.ui.utils.shareBitmap
 import com.sedate.qrku.core.ui.utils.typeFormat
@@ -89,6 +93,8 @@ import kotlinx.coroutines.launch
 internal fun BarcodeDescription(
 	qrImage: Bitmap?,
 	raw: String,
+	actionType: BarcodeType.Action,
+	originAction: String? = null,
 	contentType: String,
 	type: String,
 	format: Int?,
@@ -100,23 +106,37 @@ internal fun BarcodeDescription(
 	val selected = remember { mutableStateOf(false) }
 	val currentDate = getCurrentDateTimeFormatted(date)
 	val typeFormat = typeFormat(format)
+	val actionLabel = when {
+		!originAction.isNullOrBlank() -> originAction.lowercase()
+		actionType == BarcodeType.Action.CREATE -> "create"
+		else -> "scan"
+	}
+	val exportContentType = type.ifEmpty { contentType }
 	
 	Box(
 		modifier = Modifier.fillMaxWidth(),
 		contentAlignment = Alignment.Center
 	) {
+		val isDark = colorScheme.background.red < 0.5f
+		val heroGradient = if (isDark) {
+			listOf(Color(0xFF131C2E), Color(0xFF0F172A))
+		} else {
+			listOf(Color(0xFFFFFFFF), Color(0xFFE0F2FE))
+		}
+
 		Column(
 			modifier = Modifier
+				.fillMaxWidth()
 				.clip(RoundedCornerShape(SeDimen.Dp20))
 				.background(
-					brush = Brush.verticalGradient(
-						colors = listOf(
-							electricPurple,
-							midnightIndigo
-						)
-					)
+					brush = Brush.linearGradient(colors = heroGradient)
 				)
-				.padding(SeDimen.Dp24),
+				.border(
+					width = SeDimen.Dp1,
+					color = colorScheme.primary.copy(alpha = 0.25f),
+					shape = RoundedCornerShape(SeDimen.Dp20)
+				)
+				.padding(SeDimen.Dp20),
 			horizontalAlignment = Alignment.CenterHorizontally
 		) {
 			SwitchBox(
@@ -137,19 +157,21 @@ internal fun BarcodeDescription(
 					type
 						.ifEmpty { contentType }
 						.uppercase()
-				} | $typeFormat",
+				} · $typeFormat",
 				style = typography.titleMedium,
-				color = colorScheme.surface,
+				color = colorScheme.onSurface,
 				fontWeight = FontWeight.Bold
 			)
+			
+			Spacer(Modifier.height(SeDimen.Dp4))
 			
 			Text(
 				text = currentDate,
 				style = typography.bodyMedium,
-				color = colorScheme.surface
+				color = colorScheme.onSurfaceVariant
 			)
 			
-			Spacer(Modifier.height(SeDimen.Dp28))
+			Spacer(Modifier.height(SeDimen.Dp20))
 			
 			ButtonSegmented(
 				onSave = {
@@ -161,12 +183,17 @@ internal fun BarcodeDescription(
 						}
 						
 						bitmapToSave?.let {
-							saveBitmapToGallery(context, it)
+							val filename = buildKodetFileName(
+								contentType = exportContentType,
+								action = actionLabel,
+								timestampMillis = date
+							)
+							saveBitmapToGallery(context, it, filename)
 							
 							Toast
 								.makeText(
 									context,
-									"Image saved to gallery",
+									"Tersimpan: $filename",
 									Toast.LENGTH_SHORT
 								)
 								.show()
@@ -175,9 +202,15 @@ internal fun BarcodeDescription(
 				},
 				onShare = {
 					qrImage?.let {
+						val filename = buildKodetFileName(
+							contentType = exportContentType,
+							action = actionLabel,
+							timestampMillis = date
+						)
 						shareBitmap(
 							context,
-							it
+							it,
+							filename
 						)
 					}
 				}
@@ -487,46 +520,62 @@ private fun ButtonSegmented(
 	onSave: () -> Unit,
 	onShare: () -> Unit
 ) {
-	val actions = listOf(
-		ButtonAction(
-			"Save",
-			Icons.Default.Save,
-			lightGreen,
-			onSave
-		),
-		ButtonAction(
-			"Share",
-			Icons.Default.Share,
-			peach,
-			onShare
-		)
-	)
-	
 	Row(
-		horizontalArrangement = Arrangement.spacedBy(SeDimen.Dp16)
+		modifier = Modifier.fillMaxWidth(),
+		horizontalArrangement = Arrangement.spacedBy(SeDimen.Dp12)
 	) {
-		actions.forEach { action ->
-			Button(
-				onClick = action.onClick,
-				modifier = Modifier.weight(Float.ONE),
-				colors = ButtonDefaults.buttonColors(
-					containerColor = action.color
-				),
-				shape = RoundedCornerShape(SeDimen.Dp10)
-			) {
-				Icon(
-					imageVector = action.icon,
-					contentDescription = null,
-					tint = colorScheme.onSurface
-				)
-				
-				Spacer(Modifier.width(SeDimen.Dp8))
-				
-				Text(
-					text = action.title,
-					color = colorScheme.onSurface
-				)
-			}
+		// KolaaActionButton soft-emerald style for Save
+		Button(
+			onClick = onSave,
+			modifier = Modifier
+				.weight(Float.ONE)
+				.height(SeDimen.Dp44),
+			colors = ButtonDefaults.buttonColors(
+				containerColor = colorScheme.tertiaryContainer,
+				contentColor = colorScheme.onTertiaryContainer
+			),
+			border = BorderStroke(
+				width = SeDimen.Dp1,
+				color = colorScheme.tertiary.copy(alpha = 0.28f)
+			),
+			shape = RoundedCornerShape(SeDimen.Dp12),
+			elevation = ButtonDefaults.buttonElevation(defaultElevation = SeDimen.Dp0)
+		) {
+			Icon(
+				imageVector = Icons.Default.Save,
+				contentDescription = null,
+				modifier = Modifier.size(SeDimen.Dp18)
+			)
+			Spacer(Modifier.width(SeDimen.Dp8))
+			Text(
+				text = "Simpan",
+				style = typography.labelLarge
+			)
+		}
+
+		// KolaaActionButton solid Sky Blue style for Share
+		Button(
+			onClick = onShare,
+			modifier = Modifier
+				.weight(Float.ONE)
+				.height(SeDimen.Dp44),
+			colors = ButtonDefaults.buttonColors(
+				containerColor = colorScheme.primary,
+				contentColor = Color.White
+			),
+			shape = RoundedCornerShape(SeDimen.Dp12),
+			elevation = ButtonDefaults.buttonElevation(defaultElevation = SeDimen.Dp0)
+		) {
+			Icon(
+				imageVector = Icons.Default.Share,
+				contentDescription = null,
+				modifier = Modifier.size(SeDimen.Dp18)
+			)
+			Spacer(Modifier.width(SeDimen.Dp8))
+			Text(
+				text = "Bagikan",
+				style = typography.labelLarge
+			)
 		}
 	}
 }

@@ -20,9 +20,9 @@ fun ScannerCornerOverlay(
 	boxScope: BoxScope,
 	modifier: Modifier = Modifier,
 	size: Dp = SeDimen.Dp320,
-	cornerLength: Dp = SeDimen.Dp28,
-	strokeWidth: Dp = SeDimen.Dp3,
-	color: Color = colorScheme.secondaryContainer,
+	cornerLength: Dp = SeDimen.Dp32,
+	strokeWidth: Dp = SeDimen.Dp4,
+	color: Color = Color(0xFF38BDF8),
 ) = with(boxScope) {
 	val corners = listOf(
 		CornerConfig(
@@ -98,7 +98,7 @@ private fun CornerCanvas(
 			start = origin,
 			end = horizontalEnd,
 			strokeWidth = stroke,
-			cap = StrokeCap.Square
+			cap = StrokeCap.Round
 		)
 
 		drawLine(
@@ -106,7 +106,7 @@ private fun CornerCanvas(
 			start = origin,
 			end = verticalEnd,
 			strokeWidth = stroke,
-			cap = StrokeCap.Square
+			cap = StrokeCap.Round
 		)
 	}
 }

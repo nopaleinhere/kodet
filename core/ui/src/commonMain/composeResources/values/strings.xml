@@ -1,9 +1,9 @@
 <resources>
-    <string name="write">Write</string>
-    <string name="scan">Scan</string>
-    <String name="history">History</String>
-    <String name="settings">Settings</String>
+    <string name="write">Buat</string>
+    <string name="scan">Pindai</string>
+    <String name="history">Riwayat</String>
+    <String name="settings">Pengaturan</String>
     <String name="desc_barcode">11 digit + 1 digit checksum</String>
     <string name="empty" />
-    <String name="copy_label">The text has been copied</String>
+    <String name="copy_label">Teks berhasil disalin</String>
 </resources>

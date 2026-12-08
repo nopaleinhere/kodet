@@ -1,4 +1,4 @@
-package com.sedate.qrku
+package com.sedate.kodet
 
 import android.app.Application
 import com.jakewharton.threetenabp.AndroidThreeTen
@@ -7,7 +7,7 @@ import com.sedate.qrku.di.platformModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 
-class QrkuApp : Application() {
+class KodetApp : Application() {
 	override fun onCreate() {
 		super.onCreate()
 
@@ -16,7 +16,7 @@ class QrkuApp : Application() {
 		initKoin(
 			appDeclaration = {
 				androidLogger()
-				androidContext(this@QrkuApp)
+				androidContext(this@KodetApp)
 				platformModule()
 			}
 		)

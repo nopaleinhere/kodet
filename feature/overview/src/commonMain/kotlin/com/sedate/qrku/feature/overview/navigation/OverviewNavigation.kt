@@ -16,7 +16,8 @@ fun EntryProviderScope<Routes>.overviewFlow(
 			type = it.type,
 			input = it.input,
 			format = it.format,
-			date = it.date
+			date = it.date,
+			originAction = it.originAction
 		)
 	}
 }

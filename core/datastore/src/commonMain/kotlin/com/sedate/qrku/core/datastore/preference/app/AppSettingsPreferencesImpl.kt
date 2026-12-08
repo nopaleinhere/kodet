@@ -32,7 +32,7 @@ internal class AppSettingsPreferencesImpl(
 
 	override fun getSeTheme(): Flow<String> {
 		return dataStore.data.map { preferences ->
-			preferences[PreferenceKeys.THEME] ?: SeTheme.SYSTEM.value
+			preferences[PreferenceKeys.THEME] ?: SeTheme.DARK.value
 		}
 	}
 

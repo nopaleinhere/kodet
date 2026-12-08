@@ -34,11 +34,11 @@ fun WriteView(
     val data = getByCategory(currentCategory)
 
     BaseUi(
-        backgroundColor = Grey100,
+        backgroundColor = androidx.compose.material3.MaterialTheme.colorScheme.background,
         appBar = {
             SeAppBar(
                 AppBarState(
-                    "Generate QRKU",
+                    "Buat Kode",
                     type = AppBarType.TOP_LEVEL
                 )
             )

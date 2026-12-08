@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
 	alias(libs.plugins.androidApplication)
@@ -6,8 +7,14 @@ plugins {
 	alias(libs.plugins.composeMultiplatformPlugin)
 }
 
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.exists()) {
+	keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
 android {
-	namespace = "com.sedate.qrku"
+	namespace = "com.sedate.kodet"
 	compileSdk {
 		version = release(
 			libs.versions.android.compileSdk.get()
@@ -16,7 +23,7 @@ android {
 	}
 
 	defaultConfig {
-		applicationId = "com.sedate.qrku"
+		applicationId = "com.sedate.kodet"
 		minSdk = libs.versions.android.minSdk.get()
 			.toInt()
 		targetSdk = libs.versions.android.targetSdk.get()
@@ -28,21 +35,21 @@ android {
 
 	signingConfigs {
 		create("release") {
-			storeFile = file(
-				rootProject.file(
-					project.property("RELEASE_STORE_FILE") as String
-				)
-			)
-			storePassword = project.property("RELEASE_STORE_PASSWORD") as String
-			keyAlias = project.property("RELEASE_KEY_ALIAS") as String
-			keyPassword = project.property("RELEASE_KEY_PASSWORD") as String
+			if (keystorePropertiesFile.exists()) {
+				storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+				storePassword = keystoreProperties.getProperty("storePassword")
+				keyAlias = keystoreProperties.getProperty("keyAlias")
+				keyPassword = keystoreProperties.getProperty("keyPassword")
+			}
 		}
 	}
 
 
 	buildTypes {
 		getByName("release") {
-			signingConfig = signingConfigs.getByName("release")
+			if (keystorePropertiesFile.exists()) {
+				signingConfig = signingConfigs.getByName("release")
+			}
 			isMinifyEnabled = true
 			isShrinkResources = true
 

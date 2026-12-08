@@ -1,6 +1,7 @@
 package com.sedate.qrku.feature.write.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,11 +21,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import com.sedate.qrku.core.common.constants.SeConst.EMPTY
 import com.sedate.qrku.core.ui.material.dropdown.SeDropdown
 import com.sedate.qrku.core.ui.utils.SeDimen
@@ -53,8 +57,9 @@ fun DynamicForm(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
+            .padding(top = SeDimen.Dp16)
             .imePadding(),
-        verticalArrangement = Arrangement.spacedBy(SeDimen.Dp12)
+        verticalArrangement = Arrangement.spacedBy(SeDimen.Dp14)
     ) {
         fields.forEach { field ->
             when (field) {
@@ -135,6 +140,16 @@ private fun InputTextField(
                 )
             },
             isError = showError,
+            shape = RoundedCornerShape(SeDimen.Dp12),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = colorScheme.surface,
+                unfocusedContainerColor = colorScheme.surface,
+                focusedBorderColor = colorScheme.primary,
+                unfocusedBorderColor = colorScheme.outlineVariant,
+                focusedLabelColor = colorScheme.primary,
+                unfocusedLabelColor = colorScheme.onSurfaceVariant,
+                cursorColor = colorScheme.primary
+            ),
             keyboardOptions = KeyboardOptions(
                 keyboardType = field.keyboardType
             ),
@@ -160,21 +175,28 @@ private fun InputDropdown(
 ) {
     val value = state.values[field.key] as? String ?: String.EMPTY
     var expanded by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(SeDimen.Dp12)
 
     Column {
         Text(
             text = field.label,
-            style = typography.bodyMedium
+            style = typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = colorScheme.onSurfaceVariant
         )
 
-        Spacer(modifier = Modifier.height(SeDimen.Dp4))
+        Spacer(modifier = Modifier.height(SeDimen.Dp6))
 
         Box {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(SeDimen.Dp12))
-                    .background(colorScheme.surfaceVariant)
+                    .clip(shape)
+                    .background(colorScheme.surface)
+                    .border(
+                        width = SeDimen.Dp1,
+                        color = colorScheme.outlineVariant,
+                        shape = shape
+                    )
                     .clickable { expanded = true }
                     .padding(
                         horizontal = SeDimen.Dp16,
@@ -185,6 +207,7 @@ private fun InputDropdown(
             ) {
                 Text(
                     text = value.ifEmpty { "Select ${field.label}" },
+                    style = typography.bodyLarge,
                     color = if (value.isEmpty())
                         colorScheme.onSurfaceVariant
                     else
@@ -193,7 +216,8 @@ private fun InputDropdown(
 
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = null
+                    contentDescription = null,
+                    tint = colorScheme.onSurfaceVariant
                 )
             }
 
@@ -224,12 +248,20 @@ private fun InputCheckbox(
             checked = checked,
             onCheckedChange = {
                 state.values[field.key] = it
-            }
+            },
+            colors = CheckboxDefaults.colors(
+                checkedColor = colorScheme.primary,
+                uncheckedColor = colorScheme.onSurfaceVariant
+            )
         )
 
         Spacer(Modifier.width(SeDimen.Dp8))
 
-        Text(field.label)
+        Text(
+            text = field.label,
+            style = typography.bodyLarge,
+            color = colorScheme.onSurface
+        )
     }
 
     val error = state.errors[field.key]

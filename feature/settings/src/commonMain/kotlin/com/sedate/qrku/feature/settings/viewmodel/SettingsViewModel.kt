@@ -38,6 +38,15 @@ class SettingsViewModel(
 				initialValue = UiState.Loading
 			)
 
+	val selectedTheme: StateFlow<SeTheme> =
+		appSettingsPreference.getSeTheme()
+			.map { SeTheme.getSeThemeByValue(it) }
+			.stateIn(
+				scope = viewModelScope,
+				started = SharingStarted.Eagerly,
+				initialValue = SeTheme.DARK
+			)
+
 	fun toggleBeep(value: Boolean) {
 		viewModelScope.launch {
 			settingsPreference.setBeep(value)
@@ -59,6 +68,12 @@ class SettingsViewModel(
 	fun toggleConfirmBeforeOpen(value: Boolean) {
 		viewModelScope.launch {
 			settingsPreference.setConfirmOpen(value)
+		}
+	}
+
+	fun setTheme(theme: SeTheme) {
+		viewModelScope.launch {
+			appSettingsPreference.setSeTheme(theme)
 		}
 	}
 

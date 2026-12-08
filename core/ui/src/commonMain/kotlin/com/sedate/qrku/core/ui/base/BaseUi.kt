@@ -47,11 +47,7 @@ fun BaseUi(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .then(
-                if (backgroundColor != null) {
-                    Modifier.background(backgroundColor)
-                } else Modifier
-            )
+            .background(backgroundColor ?: colorScheme.background)
     ) {
         Column(
             modifier = Modifier.fillMaxSize()

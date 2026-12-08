@@ -12,7 +12,8 @@ actual fun QrCaptureView(
 	type: String,
 	input: String,
 	format: Int?,
-	date: Long?
+	date: Long?,
+	originAction: String?
 ) {
 	/* NO-OP */
 }

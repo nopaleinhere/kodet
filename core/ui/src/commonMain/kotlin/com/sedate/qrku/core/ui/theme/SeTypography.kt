@@ -8,48 +8,53 @@ import androidx.compose.ui.unit.sp
 
 object SeTextStyle {
 	/* ============================================================
-	 * HEADINGS
+	 * HEADINGS (Kotolog / Kolaa crisp high-contrast scale)
 	 * ============================================================ */
 	val H1 = TextStyle(
 		fontFamily = SeFontFamily,
 		fontWeight = FontWeight.Bold,
-		fontSize = 32.sp,
-		lineHeight = 40.sp
+		fontSize = 30.sp,
+		lineHeight = 38.sp,
+		letterSpacing = (-0.4).sp
 	)
 
 	val H2 = TextStyle(
 		fontFamily = SeFontFamily,
 		fontWeight = FontWeight.Bold,
-		fontSize = 28.sp,
-		lineHeight = 36.sp
+		fontSize = 24.sp,
+		lineHeight = 32.sp,
+		letterSpacing = (-0.3).sp
 	)
 
 	val H3 = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.SemiBold,
-		fontSize = 24.sp,
-		lineHeight = 32.sp
+		fontWeight = FontWeight.Bold,
+		fontSize = 22.sp,
+		lineHeight = 28.sp,
+		letterSpacing = (-0.3).sp
 	)
 
 	val H4 = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.SemiBold,
-		fontSize = 20.sp,
-		lineHeight = 28.sp
+		fontWeight = FontWeight.Bold,
+		fontSize = 18.sp,
+		lineHeight = 24.sp,
+		letterSpacing = (-0.2).sp
 	)
 
 	val H5 = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.Medium,
-		fontSize = 18.sp,
-		lineHeight = 26.sp
+		fontWeight = FontWeight.Bold,
+		fontSize = 16.5.sp,
+		lineHeight = 22.sp,
+		letterSpacing = (-0.1).sp
 	)
 
 	val H6 = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.Medium,
-		fontSize = 16.sp,
-		lineHeight = 24.sp
+		fontWeight = FontWeight.SemiBold,
+		fontSize = 15.sp,
+		lineHeight = 20.sp
 	)
 
 	/* ============================================================
@@ -58,22 +63,22 @@ object SeTextStyle {
 	val BodyLarge = TextStyle(
 		fontFamily = SeFontFamily,
 		fontWeight = FontWeight.Normal,
-		fontSize = 16.sp,
-		lineHeight = 24.sp
+		fontSize = 15.sp,
+		lineHeight = 22.sp
 	)
 
 	val BodyMedium = TextStyle(
 		fontFamily = SeFontFamily,
 		fontWeight = FontWeight.Normal,
-		fontSize = 14.sp,
-		lineHeight = 20.sp
+		fontSize = 13.5.sp,
+		lineHeight = 19.sp
 	)
 
 	val BodySmall = TextStyle(
 		fontFamily = SeFontFamily,
 		fontWeight = FontWeight.Normal,
 		fontSize = 12.sp,
-		lineHeight = 15.sp
+		lineHeight = 16.sp
 	)
 
 	/* ============================================================
@@ -81,14 +86,15 @@ object SeTextStyle {
 	 * ============================================================ */
 	val LabelLarge = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.Medium,
+		fontWeight = FontWeight.Bold,
 		fontSize = 14.sp,
-		lineHeight = 18.sp
+		lineHeight = 18.sp,
+		letterSpacing = 0.1.sp
 	)
 
 	val LabelMedium = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.Medium,
+		fontWeight = FontWeight.SemiBold,
 		fontSize = 12.sp,
 		lineHeight = 16.sp
 	)
@@ -96,7 +102,7 @@ object SeTextStyle {
 	val LabelSmall = TextStyle(
 		fontFamily = SeFontFamily,
 		fontWeight = FontWeight.Medium,
-		fontSize = 10.sp,
+		fontSize = 11.sp,
 		lineHeight = 14.sp
 	)
 
@@ -105,23 +111,24 @@ object SeTextStyle {
 	 * ============================================================ */
 	val ButtonLarge = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.SemiBold,
-		fontSize = 16.sp,
-		lineHeight = 20.sp
+		fontWeight = FontWeight.Bold,
+		fontSize = 15.sp,
+		lineHeight = 20.sp,
+		letterSpacing = 0.1.sp
 	)
 
 	val ButtonMedium = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.SemiBold,
+		fontWeight = FontWeight.Bold,
 		fontSize = 14.sp,
 		lineHeight = 18.sp
 	)
 
 	val ButtonSmall = TextStyle(
 		fontFamily = SeFontFamily,
-		fontWeight = FontWeight.Medium,
-		fontSize = 12.sp,
-		lineHeight = 16.sp
+		fontWeight = FontWeight.Bold,
+		fontSize = 13.5.sp,
+		lineHeight = 18.sp
 	)
 
 	/* ============================================================
@@ -129,7 +136,7 @@ object SeTextStyle {
 	 * ============================================================ */
 	fun disabled(style: TextStyle): TextStyle =
 		style.copy(
-			color = style.color.copy(alpha = 0.4f)
+			color = style.color.copy(alpha = 0.45f)
 		)
 }
 

@@ -134,7 +134,8 @@ actual fun HistoryView(
                                                     type = history.contentType,
                                                     input = history.result,
                                                     format = history.formatCode,
-                                                    date = history.createdAt
+                                                    date = history.createdAt,
+                                                    originAction = history.actionType.name
                                                 )
                                             )
                                         }
@@ -167,9 +168,17 @@ private fun EmptyState(contentPadding: PaddingValues) {
         )
         Spacer(Modifier.height(SeDimen.Dp16))
         Text(
-            text = "No Records Found",
-            style = typography.bodyLarge,
-            color = colorScheme.onSurfaceVariant
+            text = "Riwayat Masih Kosong",
+            style = typography.titleMedium,
+            color = colorScheme.onBackground
+        )
+        Spacer(Modifier.height(SeDimen.Dp6))
+        Text(
+            text = "Setiap kode QR atau barcode yang kamu pindai dan buat akan muncul di sini.",
+            style = typography.bodyMedium,
+            color = colorScheme.onSurfaceVariant,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.padding(horizontal = SeDimen.Dp32)
         )
     }
 }

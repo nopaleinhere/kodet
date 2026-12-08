@@ -43,7 +43,8 @@ actual fun QrCaptureView(
 	type: String,
 	input: String,
 	format: Int?,
-	date: Long?
+	date: Long?,
+	originAction: String?
 ) {
 	val viewModel: QrCaptureViewModel = koinViewModel()
 	
@@ -89,9 +90,9 @@ actual fun QrCaptureView(
 				SeAppBar(
 					state = AppBarState(
 						title = when (actionType) {
-							BarcodeType.Action.SCAN -> "Scan Overview"
-							BarcodeType.Action.CREATE -> "Create Overview"
-							BarcodeType.Action.HISTORY -> "History Overview"
+							BarcodeType.Action.SCAN -> "Hasil Pindai"
+							BarcodeType.Action.CREATE -> "Kode Dibuat"
+							BarcodeType.Action.HISTORY -> "Detail Riwayat"
 						},
 						type = AppBarType.SUB_LEVEL
 					),
@@ -109,6 +110,8 @@ actual fun QrCaptureView(
 					BarcodeDescription(
 						qrImage = qrImage.value,
 						raw = input,
+						actionType = actionType,
+						originAction = originAction,
 						contentType = type,
 						type = type,
 						format = format,

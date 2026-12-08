@@ -203,7 +203,7 @@ actual fun ScanView(
             BaseUi(appBar = {
                 SeAppBar(
                     state = AppBarState(
-                        title = "Scan QRKU", type = AppBarType.TOP_LEVEL
+                        title = "Pindai", type = AppBarType.TOP_LEVEL
                     )
                 )
             }, content = {

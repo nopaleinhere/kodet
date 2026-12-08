@@ -1,15 +1,20 @@
 package com.sedate.qrku.feature.overview.ui.components
 
 import android.content.ClipData
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -17,8 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
@@ -29,12 +32,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.text.style.TextDecoration
-import com.sedate.qrku.core.common.constants.SeConst.ONE
 import com.sedate.qrku.core.common.constants.SeConst.TEN
 import com.sedate.qrku.core.common.utils.formatCalendar
 import com.sedate.qrku.core.common.utils.formatContact
@@ -79,10 +82,21 @@ internal fun ResultDescription(
 		)
 	}
 
+	val cardShape = RoundedCornerShape(SeDimen.Dp16)
+	val copyPillShape = RoundedCornerShape(SeDimen.Dp10)
+
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
 			.padding(top = SeDimen.Dp16)
+			.clip(cardShape)
+			.background(colorScheme.surface)
+			.border(
+				width = SeDimen.Dp1,
+				color = colorScheme.outlineVariant,
+				shape = cardShape
+			)
+			.padding(SeDimen.Dp16)
 	) {
 		Row(
 			modifier = Modifier.fillMaxWidth(),
@@ -90,37 +104,55 @@ internal fun ResultDescription(
 			verticalAlignment = Alignment.CenterVertically
 		) {
 			Text(
-				text = "Content",
-				style = typography.titleMedium,
+				text = "Konten",
+				style = typography.labelLarge,
 				color = colorScheme.onSurfaceVariant
 			)
 
-			IconButton(
-				onClick = {
-					scope.launch { localClipboard.setClipEntry(clipData.toClipEntry()) }
-				},
-				shapes = IconButtonShapes(
-					shape = RoundedCornerShape(SeDimen.Dp16)
-				),
-				content = {
-					Icon(
-						imageVector = Icons.Default.ContentCopy,
-						contentDescription = null,
-						modifier = Modifier.size(
-							SeDimen.Dp22
-						)
+			// Kolaa soft-primary Copy pill button
+			Row(
+				modifier = Modifier
+					.clip(copyPillShape)
+					.background(colorScheme.primaryContainer)
+					.border(
+						width = SeDimen.Dp1,
+						color = colorScheme.primary.copy(alpha = 0.24f),
+						shape = copyPillShape
 					)
-				}
-			)
+					.clickable {
+						scope.launch { localClipboard.setClipEntry(clipData.toClipEntry()) }
+					}
+					.padding(
+						horizontal = SeDimen.Dp12,
+						vertical = SeDimen.Dp6
+					),
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				Icon(
+					imageVector = Icons.Default.ContentCopy,
+					contentDescription = null,
+					tint = colorScheme.onPrimaryContainer,
+					modifier = Modifier.size(SeDimen.Dp16)
+				)
+				Spacer(Modifier.width(SeDimen.Dp6))
+				Text(
+					text = "Salin",
+					style = typography.labelMedium,
+					color = colorScheme.onPrimaryContainer
+				)
+			}
 		}
+
+		Spacer(Modifier.height(SeDimen.Dp12))
 
 		Box(
 			modifier = Modifier
-				.weight(Float.ONE)
+				.fillMaxWidth()
 				.heightIn(
 					max = with(LocalDensity.current) {
 						(typography.bodyLarge.lineHeight * Int.TEN).toDp()
-					})
+					}
+				)
 				.verticalScroll(scrollState)
 		) {
 			if (input.isValidUrl()) {
@@ -133,16 +165,16 @@ internal fun ResultDescription(
 					modifier = Modifier.clickable {
 						if (settingsData.isConfirmBeforeOpenEnabled) {
 							showConfirmDialog(input)
-						}
-						else {
+						} else {
 							uriHandler.openUri(input)
 						}
-					})
-			}
-			else {
+					}
+				)
+			} else {
 				Text(
 					text = formatted,
 					style = typography.bodyLarge,
+					color = colorScheme.onSurface
 				)
 			}
 		}

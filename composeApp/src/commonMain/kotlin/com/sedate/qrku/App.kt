@@ -24,7 +24,7 @@ fun App() {
 		.collectAsStateWithLifecycle(AppLanguage.ENGLISH.code)
 
 	val selectedTheme by preferencesManager.getSeTheme()
-		.collectAsStateWithLifecycle(SeTheme.SYSTEM.value)
+		.collectAsStateWithLifecycle(SeTheme.DARK.value)
 
 	val localizationPlugin: ComposePlugin = { content ->
 		Localization(selectedLanguage = selectedLanguage) {

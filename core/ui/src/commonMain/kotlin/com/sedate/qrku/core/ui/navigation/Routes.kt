@@ -34,7 +34,8 @@ data object OverviewRoute : Routes {
 		val type: String,
 		val input: String,
 		val format: Int?,
-		val date: Long? = null
+		val date: Long? = null,
+		val originAction: String? = null
 	) : Routes
 }
 

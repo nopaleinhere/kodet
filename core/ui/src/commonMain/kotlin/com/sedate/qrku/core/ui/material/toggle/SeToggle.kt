@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,9 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import com.sedate.qrku.core.common.constants.SeConst.FOUR_HUNDRED
-import com.sedate.qrku.core.common.constants.SeConst.ONE_HUNDRED
-import com.sedate.qrku.core.common.constants.SeConst.ONE_HUNDRED_FIFTY
 import com.sedate.qrku.core.common.constants.SeConst.TWO_HUNDRED_FIFTY
 import com.sedate.qrku.core.common.constants.SeConst.ZERO_POINT_SEVEN
 import com.sedate.qrku.core.ui.utils.SeDimen
@@ -49,28 +48,19 @@ fun SeToggle(
 				stiffness = Float.FOUR_HUNDRED
 			)
 		}
-	) { if (it) SeDimen.Dp23 else SeDimen.Dp3 }
+	) { if (it) 23.dp else 3.dp }
 
+	// Matched to Kodet's primary Sky Blue accent (#38BDF8 dark / #0284C7 light)
 	val trackColor by transition.animateColor(
 		label = "track_color",
 		transitionSpec = { tween(Int.TWO_HUNDRED_FIFTY) }
-	) { if (it) colorScheme.primaryContainer else colorScheme.surfaceVariant }
-
-	val thumbColor by transition.animateColor(
-		label = "thumb_color",
-		transitionSpec = { tween(Int.TWO_HUNDRED_FIFTY) }
-	) { if (it) colorScheme.surface else colorScheme.onSurfaceVariant }
-
-	val thumbWidth by transition.animateDp(
-		label = "thumb_width",
-		transitionSpec = { tween(Int.ONE_HUNDRED_FIFTY) }
-	) { SeDimen.Dp24 }
+	) { if (it) colorScheme.primary else colorScheme.outline }
 
 	Box(
 		modifier = modifier
-			.width(SeDimen.Dp50)
-			.height(SeDimen.Dp26)
-			.clip(RoundedCornerShape(SeDimen.Dp14))
+			.width(46.dp)
+			.height(26.dp)
+			.clip(CircleShape)
 			.background(trackColor)
 			.clickable(
 				indication = null,
@@ -81,16 +71,13 @@ fun SeToggle(
 		Box(
 			modifier = Modifier
 				.padding(start = thumbOffset)
-				.size(
-					width = thumbWidth,
-					height = SeDimen.Dp22
-				)
-				.clip(RoundedCornerShape(Int.ONE_HUNDRED))
-				.background(thumbColor)
+				.size(20.dp)
 				.shadow(
-					elevation = SeDimen.Dp4,
+					elevation = SeDimen.Dp2,
 					shape = CircleShape
 				)
+				.clip(CircleShape)
+				.background(Color.White)
 		)
 	}
 }

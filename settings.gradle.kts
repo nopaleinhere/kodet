@@ -1,4 +1,4 @@
-rootProject.name = "QRKU"
+rootProject.name = "Kodet"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

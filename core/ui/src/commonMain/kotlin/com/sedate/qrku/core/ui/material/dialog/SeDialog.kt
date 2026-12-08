@@ -1,19 +1,25 @@
 package com.sedate.qrku.core.ui.material.dialog
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -26,15 +32,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.sedate.qrku.core.common.constants.SeConst.TWO
-import com.sedate.qrku.core.common.constants.SeConst.ZER0_POINT_SIX
-import com.sedate.qrku.core.common.constants.SeConst.ZERO_POINT_FIFTEN
-import com.sedate.qrku.core.common.constants.SeConst.ZERO_POINT_FIVE
-import com.sedate.qrku.core.common.constants.SeConst.ZERO_POINT_FOUR
 import com.sedate.qrku.core.common.constants.SeConst.ZERO_POINT_FOURTY_EIGHT
+import com.sedate.qrku.core.ui.theme.KodetColors
 import com.sedate.qrku.core.ui.utils.SeDimen
 
 @Composable
@@ -61,39 +66,46 @@ fun SeBottomDialog(
 				.clickable(
 					indication = null,
 					interactionSource = remember { MutableInteractionSource() }
-				) { onDismiss() },
-			contentAlignment = Alignment.BottomCenter
+				) { onDismiss() }
+				.padding(horizontal = SeDimen.Dp24),
+			contentAlignment = Alignment.Center
 		) {
+			// KolaaDialog unified centered shell
 			Surface(
 				modifier = Modifier
 					.fillMaxWidth()
+					.widthIn(max = 340.dp)
 					.clickable(enabled = false) {},
-				shape = RoundedCornerShape(
-					topStart = SeDimen.Dp20,
-					topEnd = SeDimen.Dp20
-				),
-				color = MaterialTheme.colorScheme.background,
-				tonalElevation = SeDimen.Dp0
+				shape = RoundedCornerShape(SeDimen.Dp24),
+				color = MaterialTheme.colorScheme.surface,
+				border = BorderStroke(SeDimen.Dp1, MaterialTheme.colorScheme.outlineVariant),
+				shadowElevation = SeDimen.Dp12
 			) {
 				Column(
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(SeDimen.Dp24)
+						.padding(
+							start = SeDimen.Dp24,
+							end = SeDimen.Dp24,
+							top = SeDimen.Dp26,
+							bottom = SeDimen.Dp22
+						),
+					horizontalAlignment = Alignment.CenterHorizontally
 				) {
 					Box(
 						modifier = Modifier
-							.size(SeDimen.Dp48)
+							.size(58.dp)
 							.background(
 								color = MaterialTheme.colorScheme.primaryContainer,
-								shape = RoundedCornerShape(SeDimen.Dp12)
+								shape = CircleShape
 							),
 						contentAlignment = Alignment.Center
 					) {
 						Icon(
 							imageVector = icon,
 							contentDescription = null,
-							tint = MaterialTheme.colorScheme.onPrimary,
-							modifier = Modifier.size(SeDimen.Dp22)
+							tint = MaterialTheme.colorScheme.primary,
+							modifier = Modifier.size(SeDimen.Dp28)
 						)
 					}
 
@@ -101,23 +113,27 @@ fun SeBottomDialog(
 
 					Text(
 						text = title,
-						style = MaterialTheme.typography.titleLarge
+						style = MaterialTheme.typography.titleLarge,
+						color = MaterialTheme.colorScheme.onSurface,
+						textAlign = TextAlign.Center
 					)
 
-					Spacer(Modifier.height(SeDimen.Dp6))
+					Spacer(Modifier.height(SeDimen.Dp8))
 
 					Text(
 						text = message,
 						style = MaterialTheme.typography.titleSmall,
-						color = MaterialTheme.colorScheme.onSurface.copy(alpha = Float.ZER0_POINT_SIX)
+						color = MaterialTheme.colorScheme.primary,
+						textAlign = TextAlign.Center
 					)
 
 					description?.let {
 						Spacer(Modifier.height(SeDimen.Dp4))
 						Text(
 							text = it,
-							style = MaterialTheme.typography.titleSmall,
-							color = MaterialTheme.colorScheme.onSurface.copy(alpha = Float.ZERO_POINT_FOUR),
+							style = MaterialTheme.typography.bodyMedium,
+							color = MaterialTheme.colorScheme.onSurfaceVariant,
+							textAlign = TextAlign.Center,
 							maxLines = Int.TWO,
 							overflow = TextOverflow.Ellipsis
 						)
@@ -129,8 +145,13 @@ fun SeBottomDialog(
 						modifier = Modifier
 							.fillMaxWidth()
 							.background(
-								color = MaterialTheme.colorScheme.surfaceVariant,
-								shape = RoundedCornerShape(SeDimen.Dp8)
+								color = MaterialTheme.colorScheme.secondaryContainer,
+								shape = RoundedCornerShape(SeDimen.Dp12)
+							)
+							.border(
+								width = SeDimen.Dp1,
+								color = KodetColors.AmberBorder,
+								shape = RoundedCornerShape(SeDimen.Dp12)
 							)
 							.padding(
 								horizontal = SeDimen.Dp12,
@@ -139,39 +160,54 @@ fun SeBottomDialog(
 					) {
 						Text(
 							text = "Be careful with unknown links",
-							style = MaterialTheme.typography.labelLarge,
-							color = MaterialTheme.colorScheme.onSurface.copy(alpha = Float.ZERO_POINT_FIVE)
+							style = MaterialTheme.typography.labelMedium,
+							color = MaterialTheme.colorScheme.onSecondaryContainer,
+							textAlign = TextAlign.Center,
+							modifier = Modifier.fillMaxWidth()
 						)
 					}
 
-					Spacer(Modifier.height(SeDimen.Dp24))
+					Spacer(Modifier.height(SeDimen.Dp22))
 
-					Button(
-						onClick = onConfirm,
-						modifier = Modifier
-							.fillMaxWidth()
-							.height(SeDimen.Dp52),
-						shape = RoundedCornerShape(SeDimen.Dp12)
+					Row(
+						modifier = Modifier.fillMaxWidth(),
+						horizontalArrangement = Arrangement.spacedBy(SeDimen.Dp10)
 					) {
-						Text(
-							text = confirmText,
-							style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
-						)
-					}
+						OutlinedButton(
+							onClick = onDismiss,
+							modifier = Modifier
+								.weight(1f)
+								.height(SeDimen.Dp46),
+							shape = RoundedCornerShape(SeDimen.Dp12),
+							border = BorderStroke(SeDimen.Dp1, MaterialTheme.colorScheme.outlineVariant),
+							colors = ButtonDefaults.outlinedButtonColors(
+								containerColor = MaterialTheme.colorScheme.background,
+								contentColor = MaterialTheme.colorScheme.onSurface
+							)
+						) {
+							Text(
+								text = cancelText,
+								style = MaterialTheme.typography.labelLarge
+							)
+						}
 
-					Spacer(Modifier.height(SeDimen.Dp10))
-
-					OutlinedButton(
-						onClick = onDismiss,
-						modifier = Modifier
-							.fillMaxWidth()
-							.height(SeDimen.Dp52),
-						shape = RoundedCornerShape(SeDimen.Dp12)
-					) {
-						Text(
-							text = cancelText,
-							style = MaterialTheme.typography.bodyLarge
-						)
+						Button(
+							onClick = onConfirm,
+							modifier = Modifier
+								.weight(1f)
+								.height(SeDimen.Dp46),
+							shape = RoundedCornerShape(SeDimen.Dp12),
+							colors = ButtonDefaults.buttonColors(
+								containerColor = MaterialTheme.colorScheme.primary,
+								contentColor = Color.White
+							),
+							elevation = ButtonDefaults.buttonElevation(defaultElevation = SeDimen.Dp0)
+						) {
+							Text(
+								text = confirmText,
+								style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+							)
+						}
 					}
 				}
 			}

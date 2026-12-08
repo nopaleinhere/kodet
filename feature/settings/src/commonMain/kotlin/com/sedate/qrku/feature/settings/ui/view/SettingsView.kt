@@ -206,30 +206,44 @@ fun SettingsView(
 					}
 				}
 
-				// Kotolog ProfileFooter
+				// Kotolog / Kolaa unified brand watermark footer
 				item {
 					Column(
 						modifier = Modifier
 							.fillMaxWidth()
-							.padding(top = SeDimen.Dp8, bottom = SeDimen.Dp8),
+							.padding(
+								top = SeDimen.Dp22,
+								bottom = SeDimen.Dp8,
+								start = SeDimen.Dp16,
+								end = SeDimen.Dp16
+							),
 						horizontalAlignment = Alignment.CenterHorizontally
 					) {
 						Text(
 							text = "Kodet",
-							style = typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-							color = colorScheme.onSurface
+							style = typography.titleSmall.copy(
+								fontSize = 14.sp,
+								fontWeight = FontWeight.Bold,
+								letterSpacing = 0.8.sp
+							),
+							color = colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
 						)
-						Spacer(Modifier.height(SeDimen.Dp2))
+						Spacer(Modifier.height(SeDimen.Dp4))
 						Text(
 							text = "Pembaca & Pembuat QR Cepat",
-							style = typography.bodySmall,
-							color = colorScheme.onSurfaceVariant
+							style = typography.bodySmall.copy(
+								fontSize = 11.sp
+							),
+							color = colorScheme.onSurfaceVariant.copy(alpha = 0.56f)
 						)
 						Spacer(Modifier.height(SeDimen.Dp2))
 						Text(
 							text = "Versi ${settingsData.appVersion}",
-							style = typography.labelSmall,
-							color = colorScheme.onSurfaceVariant
+							style = typography.labelSmall.copy(
+								fontSize = 11.sp,
+								fontWeight = FontWeight.SemiBold
+							),
+							color = colorScheme.onSurfaceVariant.copy(alpha = 0.50f)
 						)
 					}
 				}

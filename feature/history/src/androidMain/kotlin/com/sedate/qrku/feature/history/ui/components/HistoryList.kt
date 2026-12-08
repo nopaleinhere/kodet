@@ -4,9 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,12 +43,15 @@ internal fun LazyListScope.historyList(
 				elevation = CardDefaults.cardElevation(SeDimen.Dp0)
 			) {
 				Column(
-					modifier = Modifier
-						.fillMaxWidth()
-						.padding(SeDimen.Dp16)
+					modifier = Modifier.fillMaxWidth()
 				) {
 					Row(
-						modifier = Modifier.fillMaxWidth(),
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(
+								horizontal = SeDimen.Dp16,
+								vertical = SeDimen.Dp12
+							),
 						horizontalArrangement = Arrangement.SpaceBetween,
 						verticalAlignment = Alignment.CenterVertically
 					) {
@@ -72,7 +73,10 @@ internal fun LazyListScope.historyList(
 						)
 					}
 
-					Spacer(Modifier.height(SeDimen.Dp10))
+					HorizontalDivider(
+						thickness = SeDimen.Dp1,
+						color = colorScheme.outlineVariant
+					)
 
 					items.forEachIndexed { index, history ->
 						if (index > 0) {

@@ -46,11 +46,9 @@ internal fun HistoryItem(
 ) = with(viewModel) {
     val ui = HistoryMapper.map(history)
 
-    // Kotolog .LogRow inside date group .Card
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(SeDimen.Dp10))
             .background(
                 if (selected) colorScheme.primary.copy(alpha = 0.16f)
                 else Color.Transparent
@@ -60,8 +58,8 @@ internal fun HistoryItem(
                 onLongClick = onLongClick
             )
             .padding(
-                vertical = SeDimen.Dp10,
-                horizontal = SeDimen.Dp4
+                horizontal = SeDimen.Dp16,
+                vertical = SeDimen.Dp12
             ),
         verticalAlignment = Alignment.CenterVertically
     ) {

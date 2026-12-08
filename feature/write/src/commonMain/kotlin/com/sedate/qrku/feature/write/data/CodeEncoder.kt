@@ -89,11 +89,11 @@ object CodeEncoder {
             appendLine("VERSION:3.0")
             appendLine("FN:${escape(content.name)}")
             appendLine("N:${escape(content.name)}")
-            appendLine("TEL:${escape(content.phone)}")
-            appendLine("EMAIL:${escape(content.email)}")
-            appendLine("ORG:${escape(content.company)}")
-            appendLine("TITLE:${escape(content.title)}")
-            appendLine("ADR:${escape(content.address)}")
+            if (content.phone.isNotBlank()) appendLine("TEL:${escape(content.phone)}")
+            if (content.email.isNotBlank()) appendLine("EMAIL:${escape(content.email)}")
+            if (content.company.isNotBlank()) appendLine("ORG:${escape(content.company)}")
+            if (content.title.isNotBlank()) appendLine("TITLE:${escape(content.title)}")
+            if (content.address.isNotBlank()) appendLine("ADR:${escape(content.address)}")
             appendLine("END:VCARD")
         }
 }

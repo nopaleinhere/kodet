@@ -1,7 +1,6 @@
 package com.sedate.qrku.core.ui.material.appbar
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.HorizontalDivider
@@ -56,21 +55,15 @@ fun SeAppBar(
 				Box(
 					modifier = Modifier
 						.size(SeDimen.Dp36)
-						.clip(RoundedCornerShape(SeDimen.Dp10))
-						.background(colorScheme.surface)
-						.border(
-							width = SeDimen.Dp1,
-							color = colorScheme.outlineVariant,
-							shape = RoundedCornerShape(SeDimen.Dp10)
-						)
+						.clip(CircleShape)
 						.clickable(onClick = onBackClick),
 					contentAlignment = Alignment.Center
 				) {
 					Icon(
 						imageVector = Icons.Filled.ArrowBackIosNew,
 						contentDescription = "BACK_IC",
-						tint = colorScheme.onSurface,
-						modifier = Modifier.size(SeDimen.Dp16)
+						tint = colorScheme.onBackground,
+						modifier = Modifier.size(SeDimen.Dp18)
 					)
 				}
 

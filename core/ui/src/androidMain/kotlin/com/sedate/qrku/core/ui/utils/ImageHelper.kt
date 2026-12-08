@@ -153,7 +153,7 @@ fun shareBitmap(
 }
 
 fun Bitmap.withQrkuWatermark(): Bitmap {
-	val extraBottomSpace = 76
+	val extraBottomSpace = 96
 
 	val result = createBitmap(width, height + extraBottomSpace)
 
@@ -168,53 +168,44 @@ fun Bitmap.withQrkuWatermark(): Bitmap {
 		null
 	)
 
-	val qrkuPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-		color = "#0284C7".toColorInt()
-		textSize = 52f
+	// Kotolog / Kolaa unified brand watermark footer
+	val brandPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+		color = "#B8475569".toColorInt() // TextSecondary (#475569) at ~72% alpha
+		textSize = 28f
+		letterSpacing = 0.06f
+		textAlign = Paint.Align.CENTER
 		typeface = Typeface.create(
 			Typeface.DEFAULT,
 			Typeface.BOLD
 		)
 	}
 
-	val sedatePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-		color = Color.BLACK
-		textSize = 18f
+	val taglinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+		color = "#8F475569".toColorInt() // TextSecondary (#475569) at ~56% alpha
+		textSize = 20f
+		textAlign = Paint.Align.CENTER
 		typeface = Typeface.create(
 			Typeface.DEFAULT,
 			Typeface.NORMAL
 		)
 	}
 
-	val qrkuText = "Kodet"
-	val sedateText = "with Sedate"
-
-	val qrkuWidth = qrkuPaint.measureText(qrkuText)
-	val sedateWidth = sedatePaint.measureText(sedateText)
-
-	val totalWidth = maxOf(
-		qrkuWidth,
-		sedateWidth
-	)
-
-	val qrkuX = width - totalWidth - 32f
-	val sedateX = width - totalWidth - 16f
-
-	val qrkuY = height + 34f
-	val sedateY = qrkuY + 12f
+	val centerX = width / 2f
+	val brandY = height + 38f
+	val taglineY = brandY + 28f
 
 	canvas.drawText(
-		qrkuText,
-		qrkuX,
-		qrkuY,
-		qrkuPaint
+		"Kodet",
+		centerX,
+		brandY,
+		brandPaint
 	)
 
 	canvas.drawText(
-		sedateText,
-		sedateX,
-		sedateY,
-		sedatePaint
+		"Pembaca & Pembuat QR Cepat",
+		centerX,
+		taglineY,
+		taglinePaint
 	)
 
 	return result

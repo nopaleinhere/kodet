@@ -7,15 +7,15 @@
 **Pindai &amp; buat QR Code dan Barcode harian jadi sat-set, rapi, dan bebas ribet.**
 
 <p>
-  <img src="https://img.shields.io/badge/Version-1.0.0-0EA5E9?style=for-the-badge" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/Version-1.1.0-0EA5E9?style=for-the-badge" alt="Version 1.1.0" />
   <img src="https://img.shields.io/badge/Android-7.0%2B-34D399?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0+" />
   <img src="https://img.shields.io/badge/Offline-100%25%20Lokal-818CF8?style=for-the-badge" alt="Offline First" />
   <img src="https://img.shields.io/badge/License-MIT-A855F7?style=for-the-badge" alt="MIT License" />
 </p>
 
 <p>
-  <a href="https://github.com/nopaleinhere/kodet/releases/download/v1.0.0/kodet-v1.0.0-release.apk">
-    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20APK%20v1.0.0-0EA5E9?style=for-the-badge" alt="Download Kodet v1.0.0 APK" />
+  <a href="https://github.com/nopaleinhere/kodet/releases/download/v1.1.0/kodet-v1.1.0-release.apk">
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20APK%20v1.1.0-0EA5E9?style=for-the-badge" alt="Download Kodet v1.1.0 APK" />
   </a>
 </p>
 
@@ -89,7 +89,7 @@ Kodet mendukung pemindaian berbagai format standar industri dan pembuatan kode u
 
 ## Cara Pasang
 
-1. Download file **`kodet-v1.0.0-release.apk`** dari halaman [**Releases**](https://github.com/nopaleinhere/kodet/releases/tag/v1.0.0).
+1. Download file **`kodet-v1.1.0-release.apk`** dari halaman [**Releases**](https://github.com/nopaleinhere/kodet/releases/tag/v1.1.0).
 2. Buka file APK-nya di HP Android kamu, lalu izinkan instalasi dari sumber tidak dikenal jika diminta.
 3. Buka **Kodet**, izinkan akses kamera untuk pemindai, dan langsung siap dipakai!
 
